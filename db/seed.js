@@ -9,5 +9,8 @@ await db.end();
 console.log("🌱 Database seeded.");
 
 async function seed() {
-  // TODO
+  const user = await createUser("testuser", "password123");
+  await createTask("Set up Express server", true, user.id);
+  await createTask("Create database schema", true, user.id);
+  await createTask("Implemenet JWT authetication", false, user.id);
 }
